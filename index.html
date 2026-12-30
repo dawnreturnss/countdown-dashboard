@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Dashboard — 5 December 2027</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--muted:#a8b4c8;--text:#f5f7fb;--accent:#67e8c3;--accent2:#8da8ff;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1a3150 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:24px}
+.wrap{max-width:1000px;margin:0 auto}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.eyebrow{color:var(--accent);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}.top h1{margin:8px 0 4px;font-size:clamp(1.7rem,4vw,2.7rem)}.sub{color:var(--muted);margin:0}.live{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--accent);font-size:.9rem}
+.hero{margin-top:28px;padding:clamp(22px,5vw,42px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(103,232,195,.12),rgba(141,168,255,.10)),var(--panel);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.label{color:var(--muted);font-size:.95rem}.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.unit{background:rgba(3,9,19,.38);border:1px solid var(--line);border-radius:18px;padding:20px 12px;text-align:center}.num{font-size:clamp(2rem,6vw,4rem);font-weight:750;line-height:1.1;letter-spacing:-.04em}.unit small{display:block;margin-top:8px;color:var(--muted);font-size:.85rem}.target{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.95rem}.target strong{color:var(--text)}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}.card{padding:22px;border-radius:22px;border:1px solid var(--line);background:var(--panel)}.card h2{font-size:1.05rem;margin:0 0 18px}.progress-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem}.track{height:12px;border-radius:999px;background:#26344b;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .5s}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{padding:14px;background:rgba(255,255,255,.035);border-radius:14px}.stat strong{display:block;font-size:1.25rem}.stat span{color:var(--muted);font-size:.85rem}.footer{color:var(--muted);text-align:center;margin:22px 0 8px;font-size:.85rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#1b2a40;color:var(--text);font:inherit;cursor:pointer}button:hover{border-color:var(--accent)}.note{color:var(--muted);font-size:.83rem;margin-top:12px}
+@media(max-width:650px){body{padding:14px}.count{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.hero{border-radius:20px}.unit{padding:18px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="eyebrow">Your personal countdown</div><h1>আর কত দিন বাকি?</h1><p class="sub">৫ ডিসেম্বর ২০২৭ · রবিবার</p></div>
+    <div class="live">● LIVE COUNTDOWN</div>
+  </header>
+  <main class="hero">
+    <div class="label">লক্ষ্য তারিখ পর্যন্ত বাকি</div>
+    <div class="count" aria-live="polite">
+      <div class="unit"><div class="num" id="days">—</div><small>দিন</small></div>
+      <div class="unit"><div class="num" id="hours">—</div><small>ঘণ্টা</small></div>
+      <div class="unit"><div class="num" id="minutes">—</div><small>মিনিট</small></div>
+      <div class="unit"><div class="num" id="seconds">—</div><small>সেকেন্ড</small></div>
+    </div>
+    <div class="target"><span>টার্গেট: <strong>৫ ডিসেম্বর ২০২৭</strong></span><span id="targetStatus">হিসাব করা হচ্ছে…</span></div>
+    <div class="actions"><button id="copyBtn">কাউন্টডাউন কপি করুন</button><button id="resetBtn">রিফ্রেশ</button></div>
+    <p class="note">এই ড্যাশবোর্ডটি আপনার ডিভাইসের বর্তমান সময় অনুযায়ী প্রতি সেকেন্ডে আপডেট হয়।</p>
+  </main>
+  <section class="grid">
+    <div class="card">
+      <h2>সময় অগ্রগতির ধারণা</h2>
+      <div class="progress-head"><span>২০২৭ সালের শুরু থেকে টার্গেট</span><strong id="progressText">—</strong></div>
+      <div class="track"><div class="bar" id="progressBar"></div></div>
+      <div class="progress-head"><span>১ জানুয়ারি ২০২৭</span><span>৫ ডিসেম্বর ২০২৭</span></div>
+    </div>
+    <div class="card">
+      <h2>কুইক স্ট্যাটস</h2>
+      <div class="stats">
+        <div class="stat"><strong id="weeks">—</strong><span>সপ্তাহ বাকি (প্রায়)</span></div>
+        <div class="stat"><strong id="months">—</strong><span>মাস বাকি (প্রায়)</span></div>
+        <div class="stat"><strong id="targetDay">রবিবার</strong><span>টার্গেটের বার</span></div>
+        <div class="stat"><strong id="totalHours">—</strong><span>মোট ঘণ্টা বাকি (প্রায়)</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="footer">Countdown Dashboard · লক্ষ্য: 05 Dec 2027</div>
+</div>
+<script>
+const target = new Date(2027, 11, 5, 0, 0, 0); // local device time
+const start = new Date(2027, 0, 1, 0, 0, 0);
+const end = new Date(2027, 11, 6, 0, 0, 0);
+const $ = id => document.getElementById(id);
+function update(){
+  const now = new Date();
+  let diff = target - now;
+  if(diff < 0) diff = 0;
+  const totalSeconds = Math.floor(diff/1000);
+  $("days").textContent = Math.floor(totalSeconds/86400).toLocaleString("bn-BD");
+  $("hours").textContent = Math.floor((totalSeconds%86400)/3600).toLocaleString("bn-BD");
+  $("minutes").textContent = Math.floor((totalSeconds%3600)/60).toLocaleString("bn-BD");
+  $("seconds").textContent = (totalSeconds%60).toLocaleString("bn-BD");
+  $("targetStatus").textContent = target-now <= 0 ? "টার্গেট তারিখ এসে গেছে" : "লাইভ আপডেট হচ্ছে";
+  const pct = Math.max(0, Math.min(100, ((now-start)/(end-start))*100));
+  $("progressBar").style.width = pct + "%";
+  $("progressText").textContent = pct.toLocaleString("bn-BD",{maximumFractionDigits:1}) + "%";
+  $("weeks").textContent = (diff/604800000).toLocaleString("bn-BD",{maximumFractionDigits:1});
+  $("months").textContent = (diff/(1000*60*60*24*30.4375)).toLocaleString("bn-BD",{maximumFractionDigits:1});
+  $("totalHours").textContent = Math.floor(diff/3600000).toLocaleString("bn-BD");
+}
+$("copyBtn").addEventListener("click", async ()=>{
+  const txt = `৫ ডিসেম্বর ২০২৭ পর্যন্ত বাকি ${$("days").textContent} দিন, ${$("hours").textContent} ঘণ্টা, ${$("minutes").textContent} মিনিট, ${$("seconds").textContent} সেকেন্ড।`;
+  try { await navigator.clipboard.writeText(txt); $("copyBtn").textContent="কপি হয়েছে!"; }
+  catch(e) { window.prompt("কপি করার জন্য নিচের লেখাটি নির্বাচন করুন:",txt); }
+});
+$("resetBtn").addEventListener("click",update);
+update(); setInterval(update,1000);
+</script>
+</body>
+</html>
